@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const text = "Sorry I'm late — I arrived early, walked into the wrong meeting, and took notes for ten minutes before anyone asked who I was.";
 
@@ -12,3 +12,8 @@ if (!existsSync("/output")) {
 }
 
 writeFileSync("/output/entry.txt", text, "utf8");
+
+const readBack = readFileSync("/output/entry.txt", "utf8");
+if (readBack !== text) {
+  throw new Error("entry.txt read-back mismatch");
+}
